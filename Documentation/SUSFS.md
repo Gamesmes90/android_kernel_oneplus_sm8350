@@ -22,8 +22,6 @@ The patch workflow is managed by [susfs_patch.sh](../scripts/susfs/susfs_patch.s
 
 ### Notes
 
-All configs entries with prefix ``CONFIG_KSU_SUSFS`` have been changed to ``CONFIG_SUSFS`` to avoid conflicts with [BakaSU SUSFS Inline Hook](https://bakasu.org/guide/build#susfs)
-
 All SUSFS related commits [here](https://github.com/search?q=repo%3AGamesmes90%2Fandroid_kernel_oneplus_sm8350+SUSFS&type=commits)
 
 ### Sources
