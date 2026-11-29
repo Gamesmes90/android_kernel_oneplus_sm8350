@@ -27,7 +27,6 @@
 #include <linux/uaccess.h>
 
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
-#include <linux/susfs_def.h>
 extern __attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode);
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 
