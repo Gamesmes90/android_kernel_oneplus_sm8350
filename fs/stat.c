@@ -21,8 +21,11 @@
 #include <linux/uaccess.h>
 #include <asm/unistd.h>
 
-#ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
+#ifdef CONFIG_KSU_SUSFS
 #include <linux/susfs_def.h>
+#endif // #ifdef CONFIG_KSU_SUSFS
+
+#ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 extern bool susfs_is_inode_sus_kstat(struct inode *inode, bool *out_is_fuse);
 extern void susfs_sus_kstat_spoof_generic_fillattr(struct inode *inode, struct kstat *stat, u32 result_mask);
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
@@ -84,21 +87,30 @@ int vfs_getattr_nosec(const struct path *path, struct kstat *stat,
 		stat->attributes |= STATX_ATTR_AUTOMOUNT;
 
 #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
-	if (susfs_is_current_app_uid()) {
-		bool is_fuse = false;
-		if (susfs_is_inode_sus_kstat(d_backing_inode(path->dentry), &is_fuse)) {
-			if (!is_fuse) {
-				// stat->mnt_id = real_mount(path->mnt)->mnt_id;
-				// only for 5.10 kernel
-				stat->result_mask |= STATX_SUS_KSTAT;
-			}
-			// stat->mnt_id = real_mount(path->mnt)->mnt_id;
-			// only for 5.10 kernel
-			stat->result_mask |= STATX_SUS_KSTAT_FUSE;
-		}
-	}
-#endif // #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
+	{
+		u32 sus_result_mask = 0;
 
+		if (susfs_is_current_app_uid()) {
+			bool is_fuse = false;
+			if (susfs_is_inode_sus_kstat(inode, &is_fuse)) {
+				sus_result_mask = is_fuse ? STATX_SUS_KSTAT_FUSE : STATX_SUS_KSTAT;
+			}
+		}
+
+		if (inode->i_op->getattr) {
+			int err = inode->i_op->getattr(path, stat, request_mask,
+						    query_flags);
+			if (!err && sus_result_mask)
+				susfs_sus_kstat_spoof_generic_fillattr(inode, stat, sus_result_mask);
+			return err;
+		}
+
+		generic_fillattr(inode, stat);
+		if (sus_result_mask)
+			susfs_sus_kstat_spoof_generic_fillattr(inode, stat, sus_result_mask);
+		return 0;
+	}
+#else
 	if (inode->i_op->getattr)
 #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 	{
@@ -133,6 +145,7 @@ int vfs_getattr_nosec(const struct path *path, struct kstat *stat,
 
 	generic_fillattr(inode, stat);
 	return 0;
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 }
 EXPORT_SYMBOL(vfs_getattr_nosec);
 
