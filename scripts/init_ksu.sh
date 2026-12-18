@@ -8,9 +8,9 @@ if [ "${1:-}" = "bakasu" ]; then
 fi
 
 if [ "${1:-}" = "susfs" ]; then
-    curl -LSs "https://raw.githubusercontent.com/Gamesmes90/KernelSU-Next/refs/heads/stable-susfs/kernel/setup.sh" | bash -s legacy-susfs
+    curl -LSs "https://raw.githubusercontent.com/Gamesmes90/KernelSU-Next/refs/heads/sync/kernel/setup.sh" | bash -s legacy-susfs
 else
-    curl -LSs "https://raw.githubusercontent.com/Gamesmes90/KernelSU-Next/refs/heads/stable-susfs/kernel/setup.sh" | bash -s legacy
+    curl -LSs "https://raw.githubusercontent.com/Gamesmes90/KernelSU-Next/refs/heads/sync/kernel/setup.sh" | bash -s legacy
 fi
 
 # Removing ksu_handle_post_execveat as it doesn't exist in KernelSU Next
