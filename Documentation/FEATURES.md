@@ -26,8 +26,8 @@ Allows adjusting the strenght of the vibrator from 0 to 5
 
 Adds the attribute ``level`` to the ``aw8697`` driver, under ``/sys/class/leds/vibrator``
 ```
-echo 1 > /sys/class/leds/vibrator
-echo 4 > /sys/class/leds/vibrator
+echo 1 > /sys/class/leds/vibrator/level
+echo 4 > /sys/class/leds/vibrator/level
 ```
 Default value is 3
 
