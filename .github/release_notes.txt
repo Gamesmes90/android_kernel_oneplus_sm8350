@@ -7,7 +7,7 @@
 ---
 
 ## Features
-- **KernelSU Next** legacy v3.4.2 (spoofed) / **BakaSU** v4.2.0-rc3 (latest)
+- **KernelSU Next** legacy v3.4.2 (spoofed) / **BakaSU** v1.0.0 (latest)
 - **SUSFS** v2.4.0
 - **BORE** Scheduler
 - **Droidspaces** Support
